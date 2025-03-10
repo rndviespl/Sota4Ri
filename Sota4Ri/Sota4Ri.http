@@ -1,0 +1,6 @@
+@Sota4Ri_HostAddress = http://localhost:5098
+
+GET {{Sota4Ri_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
