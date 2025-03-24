@@ -29,7 +29,7 @@ public partial class ApplicationContext : DbContext
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
-        => optionsBuilder.UseMySql("data source=127.0.0.1;uid=vitayo;pwd=vitayodev;database=ibk", Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.41-mysql"));
+        => optionsBuilder.UseMySql("data source=127.0.0.1;uid=vitayodev;pwd=246351;database=ibk", Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.41-mysql"));
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -61,7 +61,7 @@ public partial class ApplicationContext : DbContext
             entity.Property(e => e.PositionId).HasColumnName("position_id");
             entity.Property(e => e.Name).HasColumnName("name");
             entity.Property(e => e.SalaryPerMonth)
-                .HasPrecision(8, 3)
+                .HasPrecision(10)
                 .HasColumnName("salary_per_month");
             entity.Property(e => e.TypeId).HasColumnName("type_id");
 
@@ -122,15 +122,11 @@ public partial class ApplicationContext : DbContext
                 .ValueGeneratedOnAdd()
                 .HasColumnName("worker_id");
             entity.Property(e => e.OfficeId).HasColumnName("office_id");
-            entity.Property(e => e.EndDate)
-                .HasMaxLength(6)
-                .HasColumnName("end_date");
+            entity.Property(e => e.EndDate).HasColumnName("end_date");
             entity.Property(e => e.Name).HasColumnName("name");
             entity.Property(e => e.Patronymic).HasColumnName("patronymic");
             entity.Property(e => e.PositionId).HasColumnName("position_id");
-            entity.Property(e => e.StartDate)
-                .HasMaxLength(6)
-                .HasColumnName("start_date");
+            entity.Property(e => e.StartDate).HasColumnName("start_date");
             entity.Property(e => e.Surname).HasColumnName("surname");
 
             entity.HasOne(d => d.Office).WithMany(p => p.Workers)

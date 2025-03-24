@@ -16,12 +16,11 @@ public partial class Worker
 
     public string Patronymic { get; set; } = null!;
 
-    public DateTime StartDate { get; set; }
+    public DateOnly StartDate { get; set; }
 
-    public DateTime? EndDate { get; set; } = null!;
+    public DateOnly? EndDate { get; set; }
 
     public int OfficeId { get; set; }
-
     [JsonIgnore]
     public virtual Office Office { get; set; } = null!;
     [JsonIgnore]

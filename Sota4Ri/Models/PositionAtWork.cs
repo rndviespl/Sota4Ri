@@ -13,10 +13,8 @@ public partial class PositionAtWork
     public int? TypeId { get; set; }
 
     public decimal? SalaryPerMonth { get; set; }
-
     [JsonIgnore]
     public virtual TypePosition? Type { get; set; }
-
     [JsonIgnore]
     public virtual ICollection<Worker> Workers { get; set; } = new List<Worker>();
 }

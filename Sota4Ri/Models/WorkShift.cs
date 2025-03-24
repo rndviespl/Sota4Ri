@@ -19,7 +19,7 @@ public partial class WorkShift
 
     public DateTime ScheduledEndShift { get; set; }
 
-    public bool IsCompleted { get; set; }
+    public sbyte IsCompleted { get; set; }
 
-    public bool IsStarted { get; set; }
+    public sbyte IsStarted { get; set; }
 }
