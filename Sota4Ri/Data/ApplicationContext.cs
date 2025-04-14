@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using Microsoft.EntityFrameworkCore;
-using Pomelo.EntityFrameworkCore.MySql.Scaffolding.Internal;
+﻿using Microsoft.EntityFrameworkCore;
 using Sota4Ri.Models;
 
 namespace Sota4Ri.Data;
@@ -18,18 +15,15 @@ public partial class ApplicationContext : DbContext
     }
 
     public virtual DbSet<Office> Offices { get; set; }
-
     public virtual DbSet<PositionAtWork> PositionAtWorks { get; set; }
-
     public virtual DbSet<TypePosition> TypePositions { get; set; }
-
     public virtual DbSet<WorkShift> WorkShifts { get; set; }
-
     public virtual DbSet<Worker> Workers { get; set; }
 
     protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
 #warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
         => optionsBuilder.UseMySql("data source=127.0.0.1;uid=vitayodev;pwd=246351;database=ibk", Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.41-mysql"));
+
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -40,9 +34,7 @@ public partial class ApplicationContext : DbContext
         modelBuilder.Entity<Office>(entity =>
         {
             entity.HasKey(e => e.OfficeId).HasName("PRIMARY");
-
             entity.ToTable("offices");
-
             entity.Property(e => e.OfficeId).HasColumnName("office_id");
             entity.Property(e => e.Address).HasColumnName("address");
             entity.Property(e => e.OfficeNum).HasColumnName("office_num");
@@ -53,18 +45,14 @@ public partial class ApplicationContext : DbContext
         modelBuilder.Entity<PositionAtWork>(entity =>
         {
             entity.HasKey(e => e.PositionId).HasName("PRIMARY");
-
             entity.ToTable("position_at_works");
-
             entity.HasIndex(e => e.TypeId, "fk_position_at_works_type_positions1_idx");
-
             entity.Property(e => e.PositionId).HasColumnName("position_id");
             entity.Property(e => e.Name).HasColumnName("name");
             entity.Property(e => e.SalaryPerMonth)
                 .HasPrecision(10)
                 .HasColumnName("salary_per_month");
             entity.Property(e => e.TypeId).HasColumnName("type_id");
-
             entity.HasOne(d => d.Type).WithMany(p => p.PositionAtWorks)
                 .HasForeignKey(d => d.TypeId)
                 .HasConstraintName("fk_position_at_works_type_positions1");
@@ -73,9 +61,7 @@ public partial class ApplicationContext : DbContext
         modelBuilder.Entity<TypePosition>(entity =>
         {
             entity.HasKey(e => e.TypeId).HasName("PRIMARY");
-
             entity.ToTable("type_positions");
-
             entity.Property(e => e.TypeId).HasColumnName("type_id");
             entity.Property(e => e.Name).HasColumnName("name");
         });
@@ -83,11 +69,8 @@ public partial class ApplicationContext : DbContext
         modelBuilder.Entity<WorkShift>(entity =>
         {
             entity.HasKey(e => e.WorkShiftId).HasName("PRIMARY");
-
             entity.ToTable("work_shifts");
-
             entity.HasIndex(e => e.WorkerId, "IX_WorkShifts_WorkerId");
-
             entity.Property(e => e.DescriptionManualEntry).HasColumnName("description_manual_entry");
             entity.Property(e => e.EndShift)
                 .HasMaxLength(6)
@@ -111,13 +94,9 @@ public partial class ApplicationContext : DbContext
             entity.HasKey(e => new { e.WorkerId, e.OfficeId })
                 .HasName("PRIMARY")
                 .HasAnnotation("MySql:IndexPrefixLength", new[] { 0, 0 });
-
             entity.ToTable("worker");
-
             entity.HasIndex(e => e.OfficeId, "IX_Worker_OfficesOfficeId");
-
             entity.HasIndex(e => e.PositionId, "IX_Worker_PositionId");
-
             entity.Property(e => e.WorkerId)
                 .ValueGeneratedOnAdd()
                 .HasColumnName("worker_id");
@@ -128,11 +107,9 @@ public partial class ApplicationContext : DbContext
             entity.Property(e => e.PositionId).HasColumnName("position_id");
             entity.Property(e => e.StartDate).HasColumnName("start_date");
             entity.Property(e => e.Surname).HasColumnName("surname");
-
             entity.HasOne(d => d.Office).WithMany(p => p.Workers)
                 .HasForeignKey(d => d.OfficeId)
                 .HasConstraintName("FK_Worker_Offices_OfficesOfficeId");
-
             entity.HasOne(d => d.Position).WithMany(p => p.Workers)
                 .HasForeignKey(d => d.PositionId)
                 .HasConstraintName("FK_Worker_PositionAtWorks_PositionId");

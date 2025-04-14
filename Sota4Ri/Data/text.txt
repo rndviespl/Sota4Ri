@@ -1,0 +1,4 @@
+
+
+ Scaffold-DbContext 'Data Source=127.0.0.1; uid=vitayodev;pwd=246351; database=ibk;' -Provider Pomelo.EntityFrameworkCore.MySql -ContextDir Data -Context ApplicationContext -OutputDir Models -Force
+ 

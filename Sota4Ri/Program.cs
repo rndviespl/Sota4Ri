@@ -12,7 +12,11 @@ namespace Sota4Ri
 
             // Add services to the container.
 
-            builder.Services.AddControllers();
+            builder.Services.AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.Converters.Add(new CustomDateOnlyConverter());
+                });
             builder.Services.AddDbContext<ApplicationContext>(options =>
            options.UseMySql(builder.Configuration.GetConnectionString("DefaultConnection"),
            Microsoft.EntityFrameworkCore.ServerVersion.Parse("8.0.39-mysql")));

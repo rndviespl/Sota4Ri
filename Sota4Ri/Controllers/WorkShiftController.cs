@@ -38,6 +38,39 @@ namespace Sota4Ri.Controllers
             }
             return Ok(workShift);
         }
+     
+        [HttpGet("worker/{workerId}")]
+        public async Task<IActionResult> GetWorkShiftsByWorkerId(int workerId, [FromQuery] int pageNumber = 1, [FromQuery] int pageSize = 10)
+        {
+            if (pageNumber < 1 || pageSize < 1)
+            {
+                return BadRequest("Номер страницы и размер страницы должны быть больше 0");
+            }
+
+            var workShiftsQuery = _dbContext.WorkShifts
+                                            .Where(ws => ws.WorkerId == workerId);
+
+            var totalWorkShifts = await workShiftsQuery.CountAsync();
+            var workShifts = await workShiftsQuery
+                                            .Skip((pageNumber - 1) * pageSize)
+                                            .Take(pageSize)
+                                            .ToListAsync();
+
+            if (workShifts == null || workShifts.Count == 0)
+            {
+                return NotFound($"Смены для работника с ID {workerId} не найдены");
+            }
+
+            var result = new
+            {
+                TotalWorkShifts = totalWorkShifts,
+                PageNumber = pageNumber,
+                PageSize = pageSize,
+                WorkShifts = workShifts
+            };
+
+            return Ok(result);
+        }
 
         // GET: api/WorkShift/date
         [HttpGet("date")]
